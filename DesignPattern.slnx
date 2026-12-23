@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="BuilderPattern/BuilderPattern.csproj" Id="c08f1f8b-c238-4f93-bc78-c4132dc3789d" />
   <Project Path="DesignPattern/StrategyPattern.csproj" />
 </Solution>
