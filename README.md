@@ -1,61 +1,39 @@
-# Design Patterns in C# (.NET 10)
-
-ဒီ repository မှာ Design Pattern တစ်ခုချင်းစီကို Console App သီးခြား project တွေအဖြစ် လွယ်လွယ်ကူကူ ဖတ်ပြီး စမ်းသပ်နိုင်အောင် ရေးသားထားပါတယ်။
+# Design Patterns (မြန်မာလို အကျဉ်းချုပ်)
 
 ---
 
-## 1. Strategy Pattern (`DesignPattern/StrategyPattern.csproj`)
+## 1. Strategy Pattern *(Behavioral Pattern)*
 
-**Strategy Pattern** ဆိုတာ လုပ်ဆောင်ချက်တစ်ခုကို နည်းလမ်းအမျိုးမျိုးနဲ့ လုပ်ဆောင်နိုင်တဲ့အခါ အဲဒီနည်းလမ်းတစ်ခုချင်းစီကို သီးခြား class တွေအဖြစ် ခွဲထုတ်ပြီး runtime မှာ လိုအပ်သလို ပြောင်းသုံးနိုင်စေတဲ့ Behavioral Design Pattern ဖြစ်ပါတယ်။
-
-### အဓိက အစိတ်အပိုင်းများ (`DesignPattern/Program.cs`)
-1. **Strategy Interface (`IPaymentStrategy`)** — ငွေပေးချေမှု နည်းလမ်းတိုင်း လိုက်နာရမယ့် `Pay(decimal amount)` contract။
-2. **Concrete Strategies (`KBZPayStrategy`, `CreditCardStrategy`)** — နည်းလမ်းတစ်ခုချင်းစီကို သီးခြား class တွေအဖြစ် ခွဲရေးထားခြင်း။
-3. **Context (`ShoppingCart`)** — `SetPaymentMethod(...)` နဲ့ run-time မှာ payment နည်းလမ်းကို ပြောင်းပြီး `Checkout(amount)` ခေါ်သုံးနိုင်ခြင်း။
-
-### Run လုပ်နည်း
-```powershell
-dotnet run --project DesignPattern\StrategyPattern.csproj
-```
-
-### Output
-```text
-Paid 50000 MMK using KBZPay.
-Paid 120000 MMK using Credit Card.
-```
+- ** (Definition):** လုပ်ဆောင်ချက်တစ်ခုတည်းကို နည်းလမ်းအမျိုးမျိုးနဲ့ လုပ်နိုင်တဲ့အခါ နည်းလမ်းတစ်ခုချင်းစီကို သီးခြားစီ ခွဲထုတ်ပြီး လိုအပ်သလို အစားထိုး ပြောင်းသုံးနိုင်အောင် ဒီဇိုင်းဆွဲတဲ့ pattern ဖြစ်ပါတယ်။
+- ** (Purpose):** `if / else` အရှည်ကြီးတွေ မရေးဘဲ run-time မှာ  (behavior/algorithm) ကို လွယ်လွယ်ကူကူ ပြောင်းလဲနိုင်ဖို့နဲ့ နည်းလမ်းအသစ် ထပ်ထည့်ရင် အဟောင်းတွေကို မထိခိုက်စေဖို့ ဖြစ်ပါတယ်။
+- ** (How it works):** အဓိက စနစ်က ဘယ်နည်းလမ်းရဲ့ အသေးစိတ်ကိုမှ သိစရာမလိုဘဲ တူညီတဲ့ စည်းကမ်း (contract) တစ်ခုကိုပဲ ကိုင်ထားပါတယ်။ အသုံးပြုချိန်မှာ ကိုယ်ရွေးချယ်လိုက်တဲ့ နည်းလမ်းကို လှမ်းအပ်ပြီး အလုပ်လုပ်ခိုင်းပါတယ်။
+- **User Story:** ဝယ်သူတစ်ယောက်အနေနဲ့ ငွေရှင်းချိန်မှာ **KBZPay** နဲ့ **Credit Card** ကို စိတ်ကြိုက် ပြောင်းသုံးချင်ပါတယ်။ ဒါမှ ကိုယ်အဆင်ပြေတဲ့ နည်းလမ်းနဲ့ ငွေပေးချေနိုင်မှာ ဖြစ်ပါတယ်။
+- **Run:** `dotnet run --project DesignPattern\StrategyPattern.csproj`
 
 ---
 
-## 2. Builder Pattern (`BuilderPattern/BuilderPattern.csproj`)
+## 2. Builder Pattern *(Creational Pattern)*
 
-**Builder Pattern** ဆိုတာ property တွေ များပြီး ရှုပ်ထွေးတဲ့ object တစ်ခုကို constructor parameter အရှည်ကြီးတွေ မသုံးဘဲ **တစ်ဆင့်ချင်းစီ (step by step)** ရှင်းရှင်းလင်းလင်း တည်ဆောက်နိုင်စေတဲ့ Creational Design Pattern ဖြစ်ပါတယ်။
+- ** (Definition):** အစိတ်အပိုင်းများပြီး ရှုပ်ထွေးတဲ့ object တစ်ခုကို တစ်ခါတည်း အကုန်မဆောက်ဘဲ **တစ်ဆင့်ချင်းစီ (step by step)** တည်ဆောက်နိုင်အောင် ခွဲထုတ်ပေးတဲ့ pattern ဖြစ်ပါတယ်။
+- ** (Purpose):** Parameter တွေ အများကြီးပါတဲ့ constructor ရှုပ်ထွေးမှုကို လျှော့ချဖို့နဲ့ မဖြစ်မနေ မလိုတဲ့ အပိုင်းတွေ (optional fields) ကို လိုအပ်မှပဲ ထည့်သွင်းတည်ဆောက်နိုင်ဖို့ ဖြစ်ပါတယ်။
+- ** (How it works):** Object အစစ်ကို တိုက်ရိုက် မဆောက်ဘဲ ကြားခံ တည်ဆောက်သူ (Builder) က လိုအပ်တဲ့ အစိတ်အပိုင်းတွေကို တစ်ဆင့်ချင်း စုဆောင်းပေးပြီး အားလုံးပြည့်စုံမှ နောက်ဆုံး object အဖြစ် ထုတ်ပေးပါတယ်။
+- **User Story:** ဝယ်သူတစ်ယောက်အနေနဲ့ ဘာဂါကို ပေါင်မုန့်၊ အသား၊ ချိစ်၊ အရွက် စသဖြင့် တစ်ဆင့်ချင်းစီ ကိုယ်တိုင် ရွေးမှာချင်ပါတယ်။ ဒါမှ ကိုယ်စားချင်တာတွေပဲ ထည့်ပြီး မှာနိုင်မှာ ဖြစ်ပါတယ်။
+- **Run:** `dotnet run --project BuilderPattern\BuilderPattern.csproj`
 
-### အဓိက အစိတ်အပိုင်းများ (`BuilderPattern/Program.cs`)
-1. **Product (`Order`)** — တည်ဆောက်မယ့် object (`CustomerName`, `Item`, `Quantity`, `ShippingAddress`, `IsGiftWrapped`, `Note`)။
-2. **Builder (`OrderBuilder`)** — `ForCustomer(...)`, `WithItem(...)`, `ShipTo(...)`, `AddGiftWrap()`, `WithNote(...)` လို fluent method တွေနဲ့ အဆင့်ဆင့် တည်ဆောက်ပြီး `Build()` မှာ validation စစ်ပြီး `Order` ပြန်ပေးပါတယ်။
-3. **Usage (`Program.Main`)** — optional step တွေ အကုန်ပါတဲ့ `giftOrder` နဲ့ ရိုးရှင်းတဲ့ `simpleOrder` ကို တူညီတဲ့ builder နဲ့ပဲ တည်ဆောက်ပြထားပါတယ်။
+---
 
-### ဘာကြောင့် သုံးသင့်လဲ
-- **ဖတ်ရလွယ်ခြင်း:** `new Order("Aung Aung", "Mouse", 2, "...", true, "...")` လို parameter အရှည်ကြီးအစား method နာမည်တွေနဲ့ ရှင်းရှင်းလင်းလင်း ဖတ်လို့ရပါတယ်။
-- **Optional Fields:** မဖြစ်မနေ မလိုတဲ့ field တွေ (`AddGiftWrap`, `WithNote`) ကို လိုအပ်မှပဲ ခေါ်သုံးနိုင်ပါတယ်။
-- **Validation တစ်နေရာတည်းမှာ:** `Build()` ထဲမှာ လိုအပ်တဲ့ data တွေ စစ်ဆေးနိုင်ပါတယ်။
+## 3. Factory Pattern *(Creational Pattern)*
 
-### Run လုပ်နည်း
-```powershell
-dotnet run --project BuilderPattern\BuilderPattern.csproj
-```
+- ** (Definition):** Object တွေကို နေရာတိုင်းမှာ တိုက်ရိုက် မဖန်တီးဘဲ **ဖန်တီးပေးတဲ့ သီးခြားနေရာ (Factory)** တစ်ခုကနေ တစ်ဆင့် ဆောက်ယူစေတဲ့ pattern ဖြစ်ပါတယ်။
+- ** (Purpose):** Object ဆောက်တဲ့ logic တွေကို တစ်နေရာတည်းမှာပဲ စုစည်းထိန်းချုပ်ဖို့နဲ့ အသုံးပြုသူ (client) က တကယ့် class အသေးစိတ်ကို သိစရာမလိုဘဲ အလုပ်လုပ်နိုင်ဖို့ ဖြစ်ပါတယ်။
+- ** (How it works):** အသုံးပြုသူက လိုချင်တဲ့ အမျိုးအစားကိုပဲ Factory ဆီ ပြောလိုက်ပါတယ်။ Factory က အဲဒီအမျိုးအစားနဲ့ ကိုက်ညီတဲ့ object အစစ်ကို ဆုံးဖြတ်ဖန်တီးပြီး ပြန်ပေးပါတယ်။
+- **User Story:** Developer တစ်ယောက်အနေနဲ့ payment object တွေကို နာမည်ပေးပြီး တစ်နေရာတည်းကနေ ဆောက်ယူချင်ပါတယ်။ ဒါမှ နေရာတိုင်းမှာ `new` နဲ့ `if / else` တွေ ထပ်ခါထပ်ခါ ရေးစရာ မလိုတော့မှာ ဖြစ်ပါတယ်။
+- **Run:** `dotnet run --project FactoryPattern\FactoryPattern.csproj`
 
-### Output
-```text
-Customer : Aung Aung
-Item     : Wireless Mouse x2
-Address  : Yangon, Kamayut Township
-GiftWrap : Yes
-Note     : Please deliver after 5 PM.
+---
 
-Customer : Su Su
-Item     : USB-C Cable x1
-Address  : Mandalay, Chanayethazan
-GiftWrap : No
-Note     : -
-```
+## အတိုချုပ် နှိုင်းယှဉ်ချက်
+
+- **Factory Pattern** က ဘယ် **Object** ကို ဖန်တီးပေးရမလဲ (**Create**) ဆိုတာကို ဆုံးဖြတ်ပါတယ်။
+- **Strategy Pattern** က ဘယ် **အလုပ်လုပ်နည်း (Algorithm / Behavior)** ကို ပြောင်းသုံးမလဲ (**Use**) ဆိုတာကို ဆုံးဖြတ်ပါတယ်။
+- **Builder Pattern** က ရှုပ်ထွေးတဲ့ **Object** တစ်ခုကို တစ်ဆင့်ချင်းစီ ဘယ်လို တည်ဆောက်မလဲ (**Build**) ဆိုတာကို ခွဲထုတ်ပေးပါတယ်။

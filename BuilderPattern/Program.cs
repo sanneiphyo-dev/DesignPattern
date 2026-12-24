@@ -1,25 +1,28 @@
-﻿using System;
+﻿namespace BuilderPattern;
 
-public class Burger
+// 1. Product (object constructed step by step)
+public sealed class Burger
 {
-    public string Bread { get; set; }
-    public string Meat { get; set; }
+    public string Bread { get; set; } = string.Empty;
+    public string Meat { get; set; } = string.Empty;
     public bool HasCheese { get; set; }
     public bool HasSalad { get; set; }
 
-    public void ShowOrder() =>
+    public void ShowOrder()
+    {
         Console.WriteLine($"Burger: {Bread}, {Meat}, Cheese: {HasCheese}, Salad: {HasSalad}");
+    }
 }
 
-// 2. Bulder class (responsible for constructing the object step by step)
-public class BurgerBuilder
+// 2. Builder (constructs the object step by step)
+public sealed class BurgerBuilder
 {
     private readonly Burger _burger = new();
 
     public BurgerBuilder SetBread(string bread)
     {
         _burger.Bread = bread;
-        return this; //using this to chaining methods 
+        return this; // Return 'this' to allow method chaining
     }
 
     public BurgerBuilder SetMeat(string meat)
@@ -40,16 +43,16 @@ public class BurgerBuilder
         return this;
     }
 
-    // release the final product
+    // Return the final built product
     public Burger Build() => _burger;
 }
 
-class Program
+// 3. Usage
+internal static class Program
 {
-    static void Main()
+    private static void Main()
     {
-
-        var myBurger = new BurgerBuilder()
+        Burger myBurger = new BurgerBuilder()
             .SetBread("Sesame Bun")
             .SetMeat("Beef")
             .AddCheese()

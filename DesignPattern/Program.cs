@@ -1,4 +1,4 @@
-using System;
+namespace StrategyPattern;
 
 // 1. Strategy Interface (common contract)
 public interface IPaymentStrategy
@@ -7,20 +7,24 @@ public interface IPaymentStrategy
 }
 
 // 2. Concrete Strategies (separate implementations for each method)
-public class KBZPayStrategy : IPaymentStrategy
+public sealed class KBZPayStrategy : IPaymentStrategy
 {
-    public void Pay(decimal amount) =>
-        Console.WriteLine($"Paid {amount} MMK using KBZPay.");
+    public void Pay(decimal amount)
+    {
+        Console.WriteLine($"Paid {amount:N2} MMK using KBZPay.");
+    }
 }
 
-public class CreditCardStrategy : IPaymentStrategy
+public sealed class CreditCardStrategy : IPaymentStrategy
 {
-    public void Pay(decimal amount) =>
-        Console.WriteLine($"Paid {amount} MMK using Credit Card.");
+    public void Pay(decimal amount)
+    {
+        Console.WriteLine($"Paid {amount:N2} MMK using Credit Card.");
+    }
 }
 
 // 3. Context (accepts a strategy and delegates execution to it)
-public class ShoppingCart
+public sealed class ShoppingCart
 {
     private IPaymentStrategy? _paymentStrategy;
 
@@ -43,18 +47,18 @@ public class ShoppingCart
 }
 
 // 4. Usage
-class Program
+internal static class Program
 {
-    static void Main()
+    private static void Main()
     {
-        var cart = new ShoppingCart();
+        ShoppingCart cart = new();
 
         // Pay with KBZPay
         cart.SetPaymentMethod(new KBZPayStrategy());
-        cart.Checkout(50000);
+        cart.Checkout(50_000m);
 
         // Switch to Credit Card
         cart.SetPaymentMethod(new CreditCardStrategy());
-        cart.Checkout(120000);
+        cart.Checkout(120_000m);
     }
 }
