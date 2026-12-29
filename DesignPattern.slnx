@@ -4,5 +4,6 @@
   </Folder>
   <Project Path="BuilderPattern/BuilderPattern.csproj" Id="c08f1f8b-c238-4f93-bc78-c4132dc3789d" />
   <Project Path="DesignPattern/StrategyPattern.csproj" />
+  <Project Path="FacadePattern/FacadePattern.csproj" Id="32cd9e60-cc64-42ac-af98-761e99acd77b" />
   <Project Path="FactoryPattern/FactoryPattern.csproj" />
 </Solution>

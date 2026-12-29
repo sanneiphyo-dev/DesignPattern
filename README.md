@@ -32,8 +32,29 @@
 
 ---
 
+## 4. Facade Pattern *(Structural Pattern)*
+
+- ** (Definition):** နောက်ကွယ်မှာ ရှုပ်ထွေးပြီး အဆင့်များစွာ ပါဝင်တဲ့ subsystem တွေကို Client က တိုက်ရိုက်သိစရာမလိုဘဲ **ရိုးရှင်းတဲ့ မျက်နှာစာ (Facade) တစ်ခုတည်း** ကနေ အလွယ်တကူ ခေါ်သုံးနိုင်အောင် စုစည်းပေးတဲ့ pattern ဖြစ်ပါတယ်။
+- ** (Purpose):** Client code နဲ့ subsystem တွေကြားက မှီခိုမှုကို လျှော့ချပြီး payment လုပ်ငန်းစဉ်တစ်ခုလုံးကို `Pay(...)` method တစ်ခုတည်းနဲ့ ရှင်းရှင်းလင်းလင်း ခေါ်သုံးနိုင်ဖို့ ဖြစ်ပါတယ်။
+- ** (How it works):** `Program` က `PaymentFacade.Pay(method, amount)` တစ်ခုတည်းကိုပဲ ခေါ်လိုက်ပါတယ်။ `PaymentFacade` က နောက်ကွယ်မှာ `PaymentValidator` (စစ်ဆေးခြင်း)၊ `FeeCalculator` (ဝန်ဆောင်ခတွက်ခြင်း)၊ `PaymentGateway` (ငွေချေခြင်း) နဲ့ `ReceiptNotifier` (ပြေစာပို့ခြင်း) တို့ကို အစဉ်လိုက် လုပ်ဆောင်ပေးပါတယ်။
+- **User Story:** ဝယ်သူတစ်ယောက် ငွေရှင်းချိန်မှာ **KBZPay** သို့မဟုတ် **Credit Card** နဲ့ ပေးချေလိုက်တာနဲ့ စစ်ဆေးခြင်း၊ ဝန်ဆောင်ခတွက်ခြင်း၊ ငွေဖြတ်ခြင်းနဲ့ ပြေစာပို့ခြင်းအားလုံးကို တစ်နေရာတည်းကနေ ရိုးရိုးရှင်းရှင်း ပြီးမြောက်စေချင်ပါတယ်။
+- **Summary:** Facade Pattern = Subsystem များစွာကို Abstraction လုပ်ပြီး ရိုးရှင်းတဲ့ class တစ်ခုတည်းနဲ့ စုစည်းပေးခြင်း (Design Pattern)
+- **Run:** `dotnet run --project FacadePattern\FacadePattern.csproj`
+
+```mermaid
+flowchart LR
+    Client["Program"] --> Facade["PaymentFacade.Pay(...)"]
+    Facade --> Validator["PaymentValidator"]
+    Facade --> Fee["FeeCalculator"]
+    Facade --> Gateway["PaymentGateway"]
+    Facade --> Notifier["ReceiptNotifier"]
+```
+
+---
+
 ## အတိုချုပ် နှိုင်းယှဉ်ချက်
 
 - **Factory Pattern** က ဘယ် **Object** ကို ဖန်တီးပေးရမလဲ (**Create**) ဆိုတာကို ဆုံးဖြတ်ပါတယ်။
 - **Strategy Pattern** က ဘယ် **အလုပ်လုပ်နည်း (Algorithm / Behavior)** ကို ပြောင်းသုံးမလဲ (**Use**) ဆိုတာကို ဆုံးဖြတ်ပါတယ်။
 - **Builder Pattern** က ရှုပ်ထွေးတဲ့ **Object** တစ်ခုကို တစ်ဆင့်ချင်းစီ ဘယ်လို တည်ဆောက်မလဲ (**Build**) ဆိုတာကို ခွဲထုတ်ပေးပါတယ်။
+- **Facade Pattern** က ရှုပ်ထွေးတဲ့ **Subsystem များစွာ** ကို ရိုးရှင်းတဲ့ **Interface တစ်ခုတည်း** အဖြစ် စုစည်းပေးပါတယ်။
